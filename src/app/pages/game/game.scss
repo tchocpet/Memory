@@ -1,0 +1,835 @@
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+}
+
+:host:has(.code-vibes-theme) {
+  background-color: #000000;
+}
+
+.game-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  padding: 20px 36px 48px;
+  font-family: 'Almarai', sans-serif;
+
+  &.code-vibes-theme {
+    background-color: #000000;
+    --exit-accent: rgba(102, 178, 161, 1);
+    --exit-btn-bg: rgba(63, 74, 72, 1);
+    --exit-btn-hover-bg: rgba(76, 96, 92, 1);
+    --exit-btn-text: #ffffff;
+    --exit-btn-hover-text: #ffffff;
+    --confirm-solid-hover: rgba(84, 156, 140, 1);
+    --confirm-soft-hover: rgba(102, 178, 161, 0.12);
+  }
+
+  &.gaming-theme {
+    background-color: #1b3844;
+    --exit-accent: rgba(212, 55, 83, 1);
+    --exit-btn-bg: rgba(61, 75, 96, 1);
+    --exit-btn-hover-bg: rgba(61, 75, 96, 0.72);
+    --exit-btn-text: #ffffff;
+    --exit-btn-hover-text: #ffffff;
+    --confirm-solid-hover: rgba(182, 42, 68, 1);
+    --confirm-soft-hover: rgba(212, 55, 83, 0.1);
+
+    .memory-card .card-inner {
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  &.da-projects-theme {
+    background-color: #ffffff;
+    --exit-accent: rgba(58, 115, 145, 1);
+    --exit-btn-bg: rgba(198, 228, 240, 1);
+    --exit-btn-hover-bg: rgba(58, 115, 145, 1);
+    --exit-btn-text: rgba(58, 115, 145, 1);
+    --exit-btn-hover-text: #ffffff;
+    --confirm-solid-hover: rgba(44, 92, 118, 1);
+    --confirm-soft-hover: rgba(58, 115, 145, 0.1);
+  }
+
+  &.foods-theme {
+    background-color: #ffffff;
+    --exit-accent: rgba(228, 137, 67, 1);
+    --exit-btn-bg: rgba(254, 249, 243, 1);
+    --exit-btn-hover-bg: rgba(228, 137, 67, 1);
+    --exit-btn-text: rgba(228, 137, 67, 1);
+    --exit-btn-hover-text: #ffffff;
+    --confirm-solid-hover: rgba(203, 116, 49, 1);
+    --confirm-soft-hover: rgba(228, 137, 67, 0.12);
+  }
+}
+
+.navbar {
+  width: min(72rem, 100%);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar__players {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.6rem 0.95rem;
+  min-height: calc(2rem + 1.2rem);
+  box-sizing: border-box;
+}
+
+.navbar__player-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+}
+
+.navbar__player-icon {
+  display: block;
+  width: 1.8rem;
+  height: 1.8rem;
+  object-fit: contain;
+}
+
+.navbar__score-value {
+  font-family: 'Almarai', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: rgba(48, 49, 49, 1);
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+.navbar__player-name {
+  font-family: 'Almarai', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.navbar__current {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.9rem;
+}
+
+.navbar__current-label {
+  font-family: 'Almarai', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(48, 49, 49, 1);
+}
+
+.navbar__current-icon {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+.navbar__exit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.1rem;
+  background-color: var(--exit-btn-bg, rgba(63, 74, 72, 1));
+  color: var(--exit-btn-text, #ffffff);
+  border: 1px solid var(--exit-accent, rgba(102, 178, 161, 1));
+  border-radius: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    background-color: var(--exit-btn-hover-bg, rgba(76, 96, 92, 1));
+    color: var(--exit-btn-hover-text, #ffffff);
+    box-shadow: inset 0 0 0 1px var(--exit-accent, rgba(102, 178, 161, 1));
+  }
+}
+
+.navbar__exit-btn::before {
+  content: '';
+  width: 1.4rem;
+  height: 1.4rem;
+  background-color: currentColor;
+  -webkit-mask: url('/assets/icons/exit-default.svg') center / contain no-repeat;
+  mask: url('/assets/icons/exit-default.svg') center / contain no-repeat;
+}
+
+/* 1. Code vibes theme */
+.navbar--theme-code-vibes {
+  background-color: transparent;
+  padding: 0.5rem 0;
+}
+
+.navbar--theme-code-vibes .navbar__players {
+  background-color: rgba(89, 126, 118, 1);
+}
+
+.navbar--theme-code-vibes .navbar__player-name,
+.navbar--theme-code-vibes .navbar__score-value--blue {
+  font-family: 'Red Rose', 'Almarai', sans-serif;
+  font-size: 1.35rem;
+  color: rgba(88, 175, 249, 1);
+}
+
+.navbar--theme-code-vibes .navbar__player-name--orange,
+.navbar--theme-code-vibes .navbar__score-value--orange {
+  font-family: 'Red Rose', 'Almarai', sans-serif;
+  font-size: 1.35rem;
+  color: rgba(231, 147, 76, 1);
+}
+
+.navbar--theme-code-vibes .navbar__current-label {
+  font-family: 'Red Rose', 'Almarai', sans-serif;
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.navbar--theme-code-vibes .navbar__exit-btn {
+  font-family: 'Red Rose', 'Almarai', sans-serif;
+  font-size: 1.35rem;
+  border-radius: 0;
+}
+
+/* 2. Gaming theme */
+.navbar--theme-gaming {
+  background-color: rgba(85, 93, 115, 1);
+  min-height: 6rem;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+}
+
+.navbar--theme-gaming .navbar__players {
+  background-color: rgba(255, 255, 255, 1);
+  border-radius: 10px;
+}
+
+.navbar--theme-gaming .navbar__player-name {
+  display: none;
+}
+
+.navbar--theme-gaming .navbar__player-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.navbar--theme-gaming .navbar__score-value {
+  font-family: 'Orbitron', 'Almarai', sans-serif;
+  font-size: 1.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  min-width: 1.8ch;
+  text-align: center;
+}
+
+.navbar--theme-gaming .navbar__score-value--blue {
+  color: rgba(56, 125, 191, 1);
+}
+
+.navbar--theme-gaming .navbar__score-value--orange {
+  color: rgba(218, 113, 43, 1);
+}
+
+.navbar--theme-gaming .navbar__current {
+  background-color: transparent;
+}
+
+.navbar--theme-gaming .navbar__current-label {
+  font-family: 'Orbitron', 'Almarai', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 1);
+}
+
+.navbar--theme-gaming .navbar__current-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.25rem;
+  border-radius: 3px;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+.navbar--theme-gaming .navbar__current--blue .navbar__current-icon {
+  background-color: rgba(56, 125, 191, 1);
+}
+
+.navbar--theme-gaming .navbar__current--orange .navbar__current-icon {
+  background-color: rgba(219, 116, 45, 1);
+}
+
+.navbar--theme-gaming .navbar__exit-btn {
+  background-color: rgba(61, 75, 96, 1);
+  border: 1px solid rgba(212, 55, 83, 1);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 1);
+  font-family: 'Orbitron', 'Almarai', sans-serif;
+  font-size: 1.25rem;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.navbar--theme-gaming .navbar__exit-btn::before {
+  background-color: rgba(255, 255, 255, 1);
+  transition: background-color 140ms ease;
+}
+
+.navbar--theme-gaming .navbar__exit-btn:hover::before {
+  background-color: rgba(212, 55, 83, 1);
+}
+
+.navbar--theme-gaming .navbar__exit-btn:hover {
+  background-color: rgba(61, 75, 96, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(212, 55, 83, 1);
+}
+
+/* 3. DA Projects theme */
+.navbar--theme-da-projects {
+  background-color: rgba(241, 243, 244, 1);
+  min-height: 5.5rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: 10px;
+}
+
+.navbar--theme-da-projects .navbar__players {
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+
+.navbar--theme-da-projects .navbar__player-name {
+  display: none;
+}
+
+.navbar--theme-da-projects .navbar__score-value {
+  font-family: 'Figtree', 'Almarai', sans-serif;
+  font-size: 1.6rem;
+}
+
+.navbar--theme-da-projects .navbar__score-value--blue {
+  color: rgba(56, 125, 191, 1);
+}
+
+.navbar--theme-da-projects .navbar__score-value--orange {
+  color: rgba(218, 113, 43, 1);
+}
+
+.navbar--theme-da-projects .navbar__current-label {
+  font-family: 'Figtree', 'Almarai', sans-serif;
+  font-size: 1.6rem;
+  color: rgba(58, 115, 145, 1);
+}
+
+.navbar--theme-da-projects .navbar__exit-btn {
+  font-family: 'Figtree', 'Almarai', sans-serif;
+  background-color: rgba(198, 228, 240, 1);
+  color: rgba(58, 115, 145, 1);
+  border: 1px solid rgba(58, 115, 145, 1);
+
+  &:hover {
+    background-color: rgba(58, 115, 145, 1);
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(58, 115, 145, 1);
+  }
+}
+
+/* 4. Foods theme */
+.navbar--theme-foods {
+  background-color: rgba(238, 229, 218, 1);
+  min-height: 5.5rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: 10px;
+}
+
+.navbar--theme-foods .navbar__players {
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+
+.navbar--theme-foods .navbar__player-name {
+  display: none;
+}
+
+.navbar--theme-foods .navbar__score-value {
+  font-family: 'Delius Unicase', 'Almarai', sans-serif;
+  font-size: 1.6rem;
+}
+
+.navbar--theme-foods .navbar__score-value--blue {
+  color: rgba(56, 125, 191, 1);
+}
+
+.navbar--theme-foods .navbar__score-value--orange {
+  color: rgba(218, 113, 43, 1);
+}
+
+.navbar--theme-foods .navbar__current-label {
+  font-family: 'Klee One', 'Almarai', sans-serif;
+  font-size: 1.6rem;
+  color: rgba(228, 137, 67, 1);
+}
+
+.navbar--theme-foods .navbar__exit-btn {
+  font-family: 'Delius Unicase', 'Almarai', sans-serif;
+  background-color: rgba(254, 249, 243, 1);
+  color: rgba(228, 137, 67, 1);
+  border: 1px solid rgba(228, 137, 67, 1);
+
+  &:hover {
+    background-color: rgba(228, 137, 67, 1);
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(228, 137, 67, 1);
+  }
+}
+
+/* Karten-Raster & Flip */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: var(--max-grid-width, 510px);
+}
+
+.memory-card {
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 900px;
+
+  &:hover:not(:disabled) .card-inner {
+    transform: translateY(-2px);
+  }
+
+  &.is-flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: inherit;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.card-front {
+  transform: rotateY(180deg);
+}
+
+/* Einheitlicher Figma-Endscreen für alle Themes */
+.figma-endscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background-color: #2b2d2c;
+  color: #ffffff;
+  font-family: 'Almarai', sans-serif;
+  text-align: center;
+  animation: endscreen-enter 450ms ease forwards;
+
+  &.code-vibes-theme {
+    background-color: #2b2d2c;
+    color: #ffffff;
+    font-family: 'Red Rose', 'Almarai', sans-serif;
+
+    .figma-endscreen__back-btn {
+      background-color: #465a55;
+      color: #ffffff;
+
+      &:hover {
+        background-color: #566e68;
+      }
+    }
+  }
+
+  &.gaming-theme {
+    background-color: #1b3844;
+    color: #ffffff;
+    font-family: 'Orbitron', 'Almarai', sans-serif;
+
+    .figma-endscreen__back-btn {
+      background-color: #d43753;
+      color: #ffffff;
+
+      &:hover {
+        background-color: #b62a44;
+      }
+    }
+  }
+
+  &.da-projects-theme {
+    background-color: #3a7391;
+    color: #ffffff;
+    font-family: 'Figtree', 'Almarai', sans-serif;
+
+    .figma-endscreen__back-btn {
+      background-color: #ffffff;
+      color: #3a7391;
+
+      &:hover {
+        background-color: #e6f0f5;
+      }
+    }
+  }
+
+  &.foods-theme {
+    background-color: #fef9f3;
+    color: #2b2d2c;
+    font-family: 'Delius Unicase', 'Almarai', sans-serif;
+
+    .figma-endscreen__lead {
+      color: #2b2d2c;
+    }
+
+    .figma-endscreen__back-btn {
+      background-color: #e48943;
+      color: #ffffff;
+
+      &:hover {
+        background-color: #cb7431;
+      }
+    }
+  }
+}
+
+.figma-endscreen__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.figma-endscreen__confetti {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, 92vw);
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.figma-endscreen__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 1;
+}
+
+.figma-endscreen__lead {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 400;
+  color: inherit;
+}
+
+.figma-endscreen__headline {
+  margin: 0 0 12px;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+}
+
+.figma-endscreen__headline--orange {
+  color: #e7934c;
+}
+
+.figma-endscreen__headline--blue {
+  color: #58aff9;
+}
+
+.figma-endscreen__headline--draw {
+  color: #5ad2b8;
+}
+
+.figma-endscreen__icon,
+.figma-endscreen__scale {
+  width: clamp(96px, 16vw, 148px);
+  height: auto;
+  margin: 8px 0 18px;
+  object-fit: contain;
+}
+
+.figma-endscreen__back-btn {
+  padding: 10px 22px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@keyframes endscreen-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Exit-Bestätigungs-Dialog */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.confirm-dialog {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 32px;
+  background-color: #ffffff;
+  color: #2b2d2c;
+  border-radius: 6px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.confirm-dialog__title {
+  margin: 0;
+  font-family: 'Almarai', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #2b2d2c;
+  max-width: 24ch;
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.confirm-dialog__btn {
+  min-width: 132px;
+  padding: 12px 20px;
+  font-family: 'Almarai', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.confirm-dialog__btn--back {
+  background-color: var(--exit-accent, #6fd3bd);
+  color: #ffffff;
+  border: 1px solid var(--exit-accent, #6fd3bd);
+
+  &:hover {
+    background-color: var(--confirm-solid-hover, #5bc2ab);
+    border-color: var(--confirm-solid-hover, #5bc2ab);
+  }
+}
+
+.confirm-dialog__btn--exit {
+  background-color: #ffffff;
+  color: var(--exit-accent, #6fd3bd);
+  border: 1.5px solid var(--exit-accent, #6fd3bd);
+
+  &:hover {
+    background-color: var(--confirm-soft-hover, rgba(111, 211, 189, 0.12));
+  }
+}
+
+.game-container.code-vibes-theme {
+  .confirm-dialog__btn--back {
+    background-color: #66b2a1;
+    border-color: #66b2a1;
+  }
+
+  .confirm-dialog__btn--exit {
+    color: #66b2a1;
+    border-color: #66b2a1;
+  }
+}
+
+.game-container.gaming-theme {
+  .confirm-dialog__btn--back {
+    background-color: #d43753;
+    border-color: #d43753;
+  }
+
+  .confirm-dialog__btn--exit {
+    color: #d43753;
+    border-color: #d43753;
+  }
+}
+
+.game-container.da-projects-theme {
+  .confirm-dialog__btn--back {
+    background-color: #3a7391;
+    border-color: #3a7391;
+  }
+
+  .confirm-dialog__btn--exit {
+    color: #3a7391;
+    border-color: #3a7391;
+  }
+}
+
+.game-container.foods-theme {
+  .confirm-dialog__btn--back {
+    background-color: #e48943;
+    border-color: #e48943;
+  }
+
+  .confirm-dialog__btn--exit {
+    color: #e48943;
+    border-color: #e48943;
+  }
+}
+
+@media (max-width: 1050px) {
+  .navbar--theme-code-vibes .navbar__player-name {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar__exit-game-word,
+  .navbar__current-word {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .game-container {
+    padding: 20px 16px 36px;
+    gap: 28px;
+  }
+
+  .navbar {
+    gap: 0.5rem;
+  }
+
+  .navbar__players {
+    gap: 0.75rem;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .navbar__score-value,
+  .navbar__current-label,
+  .navbar--theme-gaming .navbar__score-value,
+  .navbar--theme-gaming .navbar__current-label,
+  .navbar--theme-da-projects .navbar__score-value,
+  .navbar--theme-da-projects .navbar__current-label,
+  .navbar--theme-foods .navbar__score-value,
+  .navbar--theme-foods .navbar__current-label {
+    font-size: 1.1rem;
+  }
+
+  .navbar__exit-btn,
+  .navbar--theme-gaming .navbar__exit-btn,
+  .navbar--theme-code-vibes .navbar__exit-btn,
+  .navbar--theme-da-projects .navbar__exit-btn,
+  .navbar--theme-foods .navbar__exit-btn {
+    font-size: 1rem;
+    padding: 0.55rem 0.8rem;
+  }
+
+  .navbar__exit-word,
+  .navbar__current-player-word {
+    display: none;
+  }
+
+  .figma-endscreen__headline {
+    font-size: clamp(1.75rem, 8vw, 2.4rem);
+  }
+
+  .figma-endscreen__lead {
+    font-size: 1rem;
+  }
+
+  .confirm-dialog {
+    padding: 24px 20px;
+    gap: 20px;
+  }
+
+  .confirm-dialog__title {
+    font-size: 1.2rem;
+  }
+
+  .confirm-dialog__btn {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar--theme-gaming,
+  .navbar--theme-da-projects,
+  .navbar--theme-foods {
+    min-height: 0;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .figma-endscreen__back-btn {
+    font-size: 0.88rem;
+    padding: 9px 18px;
+  }
+}

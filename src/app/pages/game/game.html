@@ -1,0 +1,275 @@
+<main class="game-container" [class]="gameSettings.themeFolder()">
+  <nav
+    class="navbar"
+    [class.navbar--theme-code-vibes]="gameSettings.themeFolder() === 'code-vibes-theme'"
+    [class.navbar--theme-gaming]="gameSettings.themeFolder() === 'gaming-theme'"
+    [class.navbar--theme-da-projects]="gameSettings.themeFolder() === 'da-projects-theme'"
+    [class.navbar--theme-foods]="gameSettings.themeFolder() === 'foods-theme'"
+  >
+    <div class="navbar__players" aria-label="Player scores">
+      <div class="navbar__player-score">
+        <img
+          class="navbar__player-icon"
+          [src]="gameSettings.playerIconUrl('blue')"
+          alt="Blue player"
+        />
+        <span class="navbar__player-name navbar__player-name--blue">Blue</span>
+        <span class="navbar__score-value navbar__score-value--blue">{{ blueScore() }}</span>
+      </div>
+
+      <div class="navbar__player-score">
+        <img
+          class="navbar__player-icon"
+          [src]="gameSettings.playerIconUrl('orange')"
+          alt="Orange player"
+        />
+        <span class="navbar__player-name navbar__player-name--orange">Orange</span>
+        <span class="navbar__score-value navbar__score-value--orange">{{ orangeScore() }}</span>
+      </div>
+    </div>
+
+    <div
+      class="navbar__current"
+      [class.navbar__current--blue]="currentPlayer() === 'blue'"
+      [class.navbar__current--orange]="currentPlayer() === 'orange'"
+      aria-live="polite"
+    >
+      <span class="navbar__current-label">
+        <span class="navbar__current-word">Current </span>
+        <span class="navbar__current-player-word">player:</span>
+      </span>
+      <img
+        class="navbar__current-icon"
+        [src]="gameSettings.playerIconUrl(currentPlayer())"
+        [alt]="currentPlayer() === 'blue' ? 'Blue Player' : 'Orange Player'"
+      />
+    </div>
+
+    <button type="button" class="navbar__exit-btn" (click)="openExitConfirm()">
+      <span class="navbar__exit-word">Exit </span>
+      <span class="navbar__exit-game-word">game</span>
+    </button>
+  </nav>
+
+  <section
+    class="cards-grid"
+    [style.--cols]="boardSizeConfig().cols"
+    [style.--max-grid-width]="boardSizeConfig().maxWidth"
+  >
+    @for (card of cards(); track card.uid) {
+      <button
+        type="button"
+        class="memory-card"
+        [class.is-flipped]="card.isFlipped || card.isMatched"
+        [class.is-matched]="card.isMatched"
+        [disabled]="isChecking() || card.isFlipped || card.isMatched"
+        (click)="flipCard(card)"
+      >
+        <div class="card-inner">
+          <div class="card-face card-back">
+            <img [src]="gameSettings.cardBackUrl()" alt="" aria-hidden="true" />
+          </div>
+
+          <div class="card-face card-front">
+            <img [src]="card.imageUrl" alt="" aria-hidden="true" />
+          </div>
+        </div>
+      </button>
+    }
+  </section>
+
+  @if (isGameOver()) {
+    <section class="figma-endscreen" [class]="gameSettings.themeFolder()" aria-live="polite">
+      @if (blueScore() !== orangeScore()) {
+        <svg class="figma-endscreen__confetti" viewBox="0 0 600 120" fill="none" aria-hidden="true">
+          <path
+            d="M90 25C105 45 85 65 105 85"
+            stroke="#d43753"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M180 35C165 55 195 70 175 95"
+            stroke="#58aff9"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M310 20C325 45 300 60 320 88"
+            stroke="#d43753"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M430 30C415 50 445 68 425 92"
+            stroke="#58aff9"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M510 22C525 42 505 62 522 82"
+            stroke="#d43753"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <rect
+            x="60"
+            y="55"
+            width="10"
+            height="6"
+            rx="2"
+            transform="rotate(-25 60 55)"
+            fill="#f3c64f"
+          />
+          <rect
+            x="135"
+            y="25"
+            width="10"
+            height="6"
+            rx="2"
+            transform="rotate(20 135 25)"
+            fill="#49b675"
+          />
+          <rect
+            x="145"
+            y="75"
+            width="10"
+            height="6"
+            rx="2"
+            transform="rotate(-15 145 75)"
+            fill="#f3c64f"
+          />
+          <rect
+            x="235"
+            y="40"
+            width="10"
+            height="6"
+            rx="2"
+            transform="rotate(35 235 40)"
+            fill="#d43753"
+          />
+          <rect
+            x="260"
+            y="80"
+            width="10"
+            height="6"
+            rx="2"
+            transform="rotate(-30 260 80)"
+            fill="#58aff9"
+          />
+          <rect
+            x="365"
+            y="35"
+            width="10"
+            height="6"
+            rx="2"
+            transform="rotate(18 365 35)"
+            fill="#49b675"
+          />
+          <rect
+            x="385"
+            y="78"
+            width="10"
+            height="6"
+            rx="2"
+            transform="rotate(-20 385 78)"
+            fill="#f3c64f"
+          />
+          <rect
+            x="470"
+            y="52"
+            width="10"
+            height="6"
+            rx="2"
+            transform="rotate(28 470 52)"
+            fill="#49b675"
+          />
+          <rect
+            x="545"
+            y="65"
+            width="10"
+            height="6"
+            rx="2"
+            transform="rotate(-22 545 65)"
+            fill="#f3c64f"
+          />
+        </svg>
+      }
+
+      <div class="figma-endscreen__inner">
+        @if (blueScore() === orangeScore()) {
+          <p class="figma-endscreen__lead">It's a</p>
+          <h2 class="figma-endscreen__headline figma-endscreen__headline--draw">DRAW</h2>
+          <svg class="figma-endscreen__scale" viewBox="0 0 140 116" fill="none" aria-hidden="true">
+            <rect x="44" y="98" width="52" height="10" rx="5" fill="#5ad2b8" />
+            <path d="M62 28H78L75 98H65L62 28Z" fill="#5ad2b8" />
+            <circle cx="70" cy="24" r="9" fill="#5ad2b8" />
+            <rect x="20" y="24" width="100" height="7" rx="3.5" fill="#5ad2b8" />
+            <path
+              d="M26 31L14 66H38L26 31ZM114 31L102 66H126L114 31Z"
+              stroke="#5ad2b8"
+              stroke-width="3.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12 66C12 74.5 18.5 80 26 80C33.5 80 40 74.5 40 66H12ZM100 66C100 74.5 106.5 80 114 80C121.5 80 128 74.5 128 66H100Z"
+              fill="#5ad2b8"
+            />
+          </svg>
+        } @else {
+          <p class="figma-endscreen__lead">The winner is</p>
+          <h2
+            class="figma-endscreen__headline"
+            [class.figma-endscreen__headline--orange]="orangeScore() > blueScore()"
+            [class.figma-endscreen__headline--blue]="blueScore() > orangeScore()"
+          >
+            {{ orangeScore() > blueScore() ? 'ORANGE PLAYER' : 'BLUE PLAYER' }}
+          </h2>
+          <img
+            class="figma-endscreen__icon"
+            [src]="gameSettings.playerIconUrl(orangeScore() > blueScore() ? 'orange' : 'blue')"
+            alt=""
+            aria-hidden="true"
+          />
+        }
+
+        <button type="button" class="figma-endscreen__back-btn" (click)="confirmExitGame()">
+          back to start
+        </button>
+      </div>
+    </section>
+  }
+
+  @if (isExitConfirmOpen()) {
+    <section
+      class="confirm-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quit-dialog-title"
+    >
+      <div class="confirm-dialog">
+        <h2 id="quit-dialog-title" class="confirm-dialog__title">
+          Are you sure you want to quit the game?
+        </h2>
+
+        <div class="confirm-dialog__actions">
+          <button
+            type="button"
+            class="confirm-dialog__btn confirm-dialog__btn--back"
+            (click)="closeExitConfirm()"
+          >
+            Back to game
+          </button>
+
+          <button
+            type="button"
+            class="confirm-dialog__btn confirm-dialog__btn--exit"
+            (click)="confirmExitGame()"
+          >
+            Exit game
+          </button>
+        </div>
+      </div>
+    </section>
+  }
+</main>

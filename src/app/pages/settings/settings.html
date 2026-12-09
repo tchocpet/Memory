@@ -1,0 +1,143 @@
+<main class="settings-container">
+  <header class="settings-header">
+    <h1>Settings</h1>
+    <div class="settings-divider" aria-hidden="true">
+      <span class="settings-divider-diamond"></span>
+      <span class="settings-divider-line"></span>
+    </div>
+  </header>
+
+  <div class="settings-layout">
+    <div class="settings-controls">
+      <section class="settings-section">
+        <h2>
+          <img
+            src="assets/icons/theme-palette.svg"
+            alt=""
+            aria-hidden="true"
+            class="section-icon"
+          />
+          <span>Game themes</span>
+        </h2>
+
+        <div class="choice-list">
+          @for (theme of themes; track theme.id) {
+            <button
+              type="button"
+              class="choice-button"
+              [class.selected]="gameSettings.selectedTheme().id === theme.id"
+              (click)="selectTheme(theme)"
+              (mouseenter)="setHoveredTheme(theme)"
+              (mouseleave)="setHoveredTheme(null)"
+            >
+              <span class="radio-indicator">
+                <span class="radio-dot"></span>
+              </span>
+              <span class="choice-label">{{ theme.label }}</span>
+              <span class="selection-marker" aria-hidden="true">
+                <span class="selection-line"></span>
+                <span class="selection-diamond"></span>
+              </span>
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>
+          <img src="assets/icons/player.svg" alt="" aria-hidden="true" class="section-icon" />
+          <span>Choose player</span>
+        </h2>
+
+        <div class="choice-list">
+          @for (player of players; track player.id) {
+            <button
+              type="button"
+              class="choice-button"
+              [class.selected]="gameSettings.selectedPlayer()?.id === player.id"
+              (click)="selectPlayer(player)"
+            >
+              <span class="radio-indicator">
+                <span class="radio-dot"></span>
+              </span>
+              <span class="choice-label">{{ player.label }}</span>
+              <span class="selection-marker" aria-hidden="true">
+                <span class="selection-line"></span>
+                <span class="selection-diamond"></span>
+              </span>
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>
+          <img src="assets/icons/board-size.svg" alt="" aria-hidden="true" class="section-icon" />
+          <span>Board size</span>
+        </h2>
+
+        <div class="choice-list">
+          @for (size of boardSizes; track size.size) {
+            <button
+              type="button"
+              class="choice-button"
+              [class.selected]="gameSettings.selectedBoardSize()?.size === size.size"
+              (click)="selectBoardSize(size)"
+            >
+              <span class="radio-indicator">
+                <span class="radio-dot"></span>
+              </span>
+              <span class="choice-label">{{ size.label }}</span>
+              <span class="selection-marker" aria-hidden="true">
+                <span class="selection-line"></span>
+                <span class="selection-diamond"></span>
+              </span>
+            </button>
+          }
+        </div>
+      </section>
+    </div>
+
+    <aside class="theme-preview">
+      <img [src]="previewTheme().preview" [alt]="previewTheme().label" />
+    </aside>
+  </div>
+
+  <footer class="settings-footer">
+    <div class="settings-summary">
+      <span>{{ hasSelectedTheme ? gameSettings.selectedTheme().navLabel : 'Game theme' }}</span>
+      <span class="summary-marker" aria-hidden="true">
+        <span class="summary-line"></span>
+        <span class="summary-diamond"></span>
+      </span>
+      <span>
+        @if (gameSettings.selectedPlayer(); as selectedPlayer) {
+          {{ selectedPlayer.label }} Player
+        } @else {
+          Player
+        }
+      </span>
+      <span class="summary-marker" aria-hidden="true">
+        <span class="summary-line"></span>
+        <span class="summary-diamond"></span>
+      </span>
+      <span>
+        @if (gameSettings.selectedBoardSize(); as selectedSize) {
+          {{ selectedSize.navLabel }}
+        } @else {
+          Board size
+        }
+      </span>
+    </div>
+
+    <button
+      class="play-button"
+      type="button"
+      [disabled]="!gameSettings.selectedPlayer() || !gameSettings.selectedBoardSize()"
+      (click)="startGame()"
+    >
+      <img src="assets/icons/start.svg" alt="" aria-hidden="true" class="play-button-icon" />
+      <span>Start</span>
+    </button>
+  </footer>
+</main>
