@@ -16,11 +16,11 @@
 @keyframes controller-drift-in {
   0% {
     opacity: 0;
-    transform: translate(-120px, 120px) rotate(120deg) scale(0.4);
+    transform: translate(-100px, 80px) rotate(90deg) scale(0.4);
   }
   100% {
     opacity: 1;
-    transform: translate(-6%, 20%) rotate(-28deg) scale(1);
+    transform: translate(0, 0) rotate(-30deg) scale(1);
   }
 }
 
@@ -36,9 +36,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 1440px;
   min-height: 100vh;
-  margin: 0 auto;
   overflow: hidden;
   background-color: #303131;
   color: #ffffff;
@@ -75,14 +73,15 @@
 
 .controller-image {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  z-index: 0;
-  width: clamp(240px, 36vw, 480px);
+  bottom: clamp(1rem, 3vh, 2.25rem);
+  left: clamp(-2.75rem, -2vw, -1.5rem);
+  width: clamp(13.5rem, 23vw, 21.5rem);
   height: auto;
-  object-fit: contain;
+  transform: rotate(-30deg);
+  transform-origin: center center;
+  animation: controller-drift-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
   pointer-events: none;
-  animation: controller-drift-in 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both;
+  user-select: none;
 }
 
 .start-button {
@@ -106,10 +105,10 @@
 
   &:hover {
     gap: 20px;
-    transform: scale(1.06);
+    transform: scale(1.08);
 
     img {
-      transform: rotate(-35deg);
+      transform: rotate(-35deg) scale(1.1);
     }
   }
 
@@ -158,4 +157,12 @@
 .footer-separator {
   color: rgba(240, 234, 110, 0.4);
   font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .controller-image {
+    bottom: 0.75rem;
+    left: -2.25rem;
+    width: 11.5rem;
+  }
 }
