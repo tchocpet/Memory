@@ -92,12 +92,15 @@
   align-items: center;
   gap: 12px;
   width: fit-content;
+  height: 2.25rem;
   border: none;
   background: transparent;
   color: #303131;
   font: inherit;
   font-size: clamp(1.1rem, 1.65vw, 1.35rem);
-  padding: 6px 8px;
+  line-height: 1.2;
+  padding: 0 8px;
+  box-sizing: border-box;
   cursor: pointer;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 
@@ -132,6 +135,10 @@
   &.selected {
     font-weight: 700;
   }
+}
+
+.choice-label {
+  white-space: nowrap;
 }
 
 .radio-indicator {
@@ -192,12 +199,13 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  height: 420px;
 
   img {
     display: block;
-    width: 100%;
-    max-width: 560px;
-    height: auto;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
     border-radius: 16px;
     object-fit: contain;
   }
@@ -207,6 +215,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  height: 56px;
   margin-top: 8px;
 }
 
@@ -216,11 +225,13 @@
   align-items: center;
   justify-items: center;
   gap: 14px;
-  padding: 15px 24px;
+  height: 56px;
+  padding: 0 24px;
   box-sizing: border-box;
   background-color: #f4f4f4;
   font-size: 1.05rem;
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .summary-slot {
@@ -257,13 +268,16 @@
   justify-content: center;
   gap: 10px;
   min-width: 144px;
-  padding: 15px 30px;
+  height: 56px;
+  padding: 0 30px;
+  box-sizing: border-box;
   border: none;
   background: #efea80;
   color: #303131;
   font: inherit;
   font-size: 1.2rem;
   font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
   transition:
     transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -339,6 +353,7 @@
     inset: 0;
     z-index: 0;
     display: block;
+    height: auto;
 
     img {
       width: 100%;
@@ -385,6 +400,7 @@
   }
 
   .choice-button {
+    height: auto;
     font-size: 1rem;
     gap: 10px;
     padding: 5px 4px;
@@ -425,6 +441,7 @@
   }
 
   .settings-footer {
+    height: auto;
     margin-top: 4px;
     width: 100%;
   }
@@ -435,6 +452,7 @@
 
   .play-button {
     width: 100%;
+    height: auto;
     padding: 15px 20px;
     font-size: 1.15rem;
 
