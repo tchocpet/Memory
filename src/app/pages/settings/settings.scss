@@ -53,7 +53,7 @@
 
 .settings-layout {
   display: grid;
-  grid-template-columns: minmax(260px, 1fr) minmax(340px, 1.35fr);
+  grid-template-columns: minmax(290px, 340px) minmax(340px, 1fr);
   align-items: center;
   gap: 64px;
 }
@@ -102,7 +102,7 @@
 
   &:hover {
     transform: translateX(8px);
-    font-weight: 700;
+    text-shadow: 0 0 0.55px currentColor;
   }
 
   &:hover .radio-indicator,
@@ -120,12 +120,12 @@
   &:hover .selection-marker,
   &.selected .selection-marker {
     opacity: 1;
-    transform: translateX(8px) scale(1.08);
+    transform: translateX(8px);
   }
 
   &:hover .selection-line,
   &.selected .selection-line {
-    width: 46px;
+    transform: scaleX(1);
   }
 
   &.selected {
@@ -163,17 +163,19 @@
   align-items: center;
   opacity: 0;
   margin-left: 10px;
-  transform: translateX(-14px) scale(0.7);
+  transform: translateX(-12px);
   transition:
     opacity 0.22s ease,
     transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .selection-line {
-  width: 24px;
+  width: 44px;
   height: 3px;
   background-color: #efea80;
-  transition: width 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scaleX(0.55);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .selection-diamond {
@@ -256,10 +258,24 @@
     background-color 0.2s ease,
     box-shadow 0.25s ease;
 
+  span,
+  .play-button-icon {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
   &:hover:not(:disabled) {
     background: #f5ef68;
-    transform: translateY(-3px) scale(1.05);
+    transform: translateY(-3px) scale(1.08);
     box-shadow: 0 10px 24px rgba(239, 234, 128, 0.65);
+
+    .play-button-icon {
+      transform: scale(1.18);
+    }
+
+    span {
+      transform: scale(1.05);
+    }
   }
 
   &:disabled {
@@ -286,7 +302,7 @@
     margin-bottom: 0;
 
     h1 {
-      font-size: 2rem;
+      font-size: 2.15rem;
       margin-bottom: 10px;
     }
   }
@@ -325,65 +341,66 @@
   .settings-controls {
     position: relative;
     z-index: 1;
-    width: min(225px, 84%);
-    padding: 18px 14px;
+    width: min(265px, 88%);
+    padding: 20px 16px;
     box-sizing: border-box;
     border-radius: 14px;
     background: linear-gradient(
       180deg,
-      rgba(232, 236, 235, 0.86) 0%,
-      rgba(218, 226, 224, 0.82) 100%
+      rgba(232, 236, 235, 0.88) 0%,
+      rgba(218, 226, 224, 0.84) 100%
     );
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    gap: 22px;
+    gap: 24px;
   }
 
   .settings-section h2 {
-    font-size: 0.95rem;
+    font-size: 1.125rem;
     gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .section-icon {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
 
   .choice-list {
     padding-left: 10px;
-    gap: 8px;
+    gap: 10px;
   }
 
   .choice-button {
-    font-size: 0.88rem;
-    gap: 8px;
-    padding: 4px 2px;
+    font-size: 1rem;
+    gap: 10px;
+    padding: 5px 4px;
 
     &:hover {
       transform: none;
+      text-shadow: none;
     }
 
     &:hover .selection-line,
     &.selected .selection-line {
-      width: 18px;
+      transform: scaleX(0.45);
     }
 
     &:hover .selection-marker,
     &.selected .selection-marker {
-      transform: translateX(4px) scale(1);
+      transform: translateX(4px);
     }
   }
 
   .radio-indicator {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
   }
 
   .radio-dot {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
   }
 
   .selection-marker {
@@ -407,7 +424,7 @@
   .play-button {
     width: 100%;
     padding: 15px 20px;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
 
     &:hover:not(:disabled) {
       transform: none;
