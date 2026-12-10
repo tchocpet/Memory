@@ -16,7 +16,11 @@ interface BoardConfig {
   maxWidth: string;
 }
 
+type EndScreenStep = 'none' | 'game-over' | 'winner';
+
 const MATCH_DELAY_MS: number = 900;
+const LAST_PAIR_DELAY_MS: number = 1000;
+const GAME_OVER_SCREEN_DURATION_MS: number = 2600;
 const SMALL_BOARD_CARDS: number = 16;
 const SMALL_BOARD_MAX_WIDTH: string = '460px';
 const LARGE_BOARD_MAX_WIDTH: string = '690px';
@@ -52,6 +56,8 @@ export class Game implements OnDestroy {
   private readonly router = inject(Router);
   protected readonly gameSettings = inject(GameSettingsService);
   private matchTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private gameOverDelayTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private winnerTransitionTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
   protected readonly cards = signal<GameCard[]>([]);
   protected readonly blueScore = signal<number>(0);
@@ -59,9 +65,10 @@ export class Game implements OnDestroy {
   protected readonly currentPlayer = signal<PlayerId>(this.getInitialPlayer());
   protected readonly isChecking = signal<boolean>(false);
   protected readonly isExitConfirmOpen = signal<boolean>(false);
+  protected readonly endScreenStep = signal<EndScreenStep>('none');
 
   protected readonly boardSizeConfig = computed<BoardConfig>(() => this.computeBoardConfig());
-  protected readonly isGameOver = computed<boolean>(() => this.computeIsGameOver());
+  protected readonly isGameOver = computed<boolean>(() => this.endScreenStep() !== 'none');
   protected readonly winnerLabel = computed<string>(() => this.computeWinnerLabel());
 
   /** Initializes the game board when the component is created. */
@@ -69,9 +76,9 @@ export class Game implements OnDestroy {
     this.createBoard();
   }
 
-  /** Clears pending match timers when the component is destroyed. */
+  /** Clears pending timers when the component is destroyed. */
   public ngOnDestroy(): void {
-    this.clearMatchTimeout();
+    this.clearAllTimers();
   }
 
   /** Flips an eligible card and evaluates the selected pair if two cards are face up. */
@@ -81,6 +88,15 @@ export class Game implements OnDestroy {
     }
     this.updateCard(card.uid, true);
     this.checkSelectedCards();
+  }
+
+  /** Advances immediately from the Game Over score screen to the Winner screen. */
+  protected advanceToWinnerScreen(): void {
+    if (this.endScreenStep() !== 'game-over') {
+      return;
+    }
+    this.clearEndScreenTimers();
+    this.endScreenStep.set('winner');
   }
 
   /** Starts a new round with reset scores, turn state, and a freshly shuffled deck. */
@@ -101,7 +117,8 @@ export class Game implements OnDestroy {
 
   /** Aborts the current round and navigates back to the settings page. */
   protected confirmExitGame(): void {
-    this.clearMatchTimeout();
+    this.clearAllTimers();
+    this.endScreenStep.set('none');
     this.isExitConfirmOpen.set(false);
     this.router.navigate(['/settings']);
   }
@@ -119,7 +136,7 @@ export class Game implements OnDestroy {
     };
   }
 
-  private computeIsGameOver(): boolean {
+  private areAllCardsMatched(): boolean {
     const currentCards: GameCard[] = this.cards();
     return currentCards.length > 0 && currentCards.every((card: GameCard) => card.isMatched);
   }
@@ -138,12 +155,13 @@ export class Game implements OnDestroy {
   }
 
   private resetRoundState(): void {
-    this.clearMatchTimeout();
+    this.clearAllTimers();
     this.blueScore.set(0);
     this.orangeScore.set(0);
     this.currentPlayer.set(this.getInitialPlayer());
     this.isChecking.set(false);
     this.isExitConfirmOpen.set(false);
+    this.endScreenStep.set('none');
   }
 
   private createBoard(): void {
@@ -180,7 +198,26 @@ export class Game implements OnDestroy {
     this.updateCard(firstId, true, true);
     this.updateCard(secondId, true, true);
     this.incrementCurrentPlayerScore();
+
+    if (this.areAllCardsMatched()) {
+      this.scheduleGameOverSequence();
+      return;
+    }
+
     this.isChecking.set(false);
+  }
+
+  private scheduleGameOverSequence(): void {
+    this.clearEndScreenTimers();
+    this.gameOverDelayTimeoutId = setTimeout(() => {
+      this.gameOverDelayTimeoutId = null;
+      this.endScreenStep.set('game-over');
+
+      this.winnerTransitionTimeoutId = setTimeout(() => {
+        this.winnerTransitionTimeoutId = null;
+        this.endScreenStep.set('winner');
+      }, GAME_OVER_SCREEN_DURATION_MS);
+    }, LAST_PAIR_DELAY_MS);
   }
 
   private scheduleMismatch(): void {
@@ -222,5 +259,21 @@ export class Game implements OnDestroy {
       clearTimeout(this.matchTimeoutId);
       this.matchTimeoutId = null;
     }
+  }
+
+  private clearEndScreenTimers(): void {
+    if (this.gameOverDelayTimeoutId !== null) {
+      clearTimeout(this.gameOverDelayTimeoutId);
+      this.gameOverDelayTimeoutId = null;
+    }
+    if (this.winnerTransitionTimeoutId !== null) {
+      clearTimeout(this.winnerTransitionTimeoutId);
+      this.winnerTransitionTimeoutId = null;
+    }
+  }
+
+  private clearAllTimers(): void {
+    this.clearMatchTimeout();
+    this.clearEndScreenTimers();
   }
 }
