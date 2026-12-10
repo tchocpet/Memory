@@ -34,25 +34,25 @@ export const THEMES: readonly ThemeOption[] = [
     id: 'code-vibes-theme',
     label: 'Code vibes theme',
     navLabel: 'Code vibes',
-    preview: '/assets/images/code-vibes-theme/theme-preview.svg',
+    preview: 'assets/images/code-vibes-theme/theme-preview.svg',
   },
   {
     id: 'gaming-theme',
     label: 'Gaming theme',
     navLabel: 'Gaming',
-    preview: '/assets/images/gaming-theme/theme-preview.svg',
+    preview: 'assets/images/gaming-theme/theme-preview.svg',
   },
   {
     id: 'da-projects-theme',
     label: 'DA Projects theme',
     navLabel: 'DA Projects',
-    preview: '/assets/images/da-projects-theme/theme-preview.svg',
+    preview: 'assets/images/da-projects-theme/theme-preview.svg',
   },
   {
     id: 'foods-theme',
     label: 'Foods theme',
     navLabel: 'Foods',
-    preview: '/assets/images/foods-theme/theme-preview.svg',
+    preview: 'assets/images/foods-theme/theme-preview.svg',
   },
 ];
 
@@ -103,7 +103,7 @@ export class GameSettingsService {
 
   /** Returns the card back image path for the active theme. */
   public readonly cardBackUrl: Signal<string> = computed<string>(
-    (): string => `/assets/images/${this.themeFolder()}/card-back.svg`,
+    (): string => `assets/images/${this.themeFolder()}/card-back.svg`,
   );
 
   /** Returns all 18 card image paths for the active theme. */
@@ -111,7 +111,7 @@ export class GameSettingsService {
     Array.from(
       { length: TOTAL_THEME_CARDS },
       (_: unknown, index: number): string =>
-        `/assets/images/${this.themeFolder()}/card-${index + 1}.svg`,
+        `assets/images/${this.themeFolder()}/card-${index + 1}.svg`,
     ),
   );
 
@@ -119,7 +119,7 @@ export class GameSettingsService {
   public readonly playerImageUrl: Signal<string | null> = computed<string | null>(
     (): string | null => {
       const player: PlayerOption | null = this.selectedPlayer();
-      return player ? `/assets/images/${this.themeFolder()}/player-${player.id}.svg` : null;
+      return player ? `assets/images/${this.themeFolder()}/player-${player.id}.svg` : null;
     },
   );
 
@@ -127,17 +127,27 @@ export class GameSettingsService {
   public readonly winImageUrl: Signal<string | null> = computed<string | null>(
     (): string | null => {
       const player: PlayerOption | null = this.selectedPlayer();
-      return player ? `/assets/images/${this.themeFolder()}/win-${player.id}.svg` : null;
+      return player ? `assets/images/${this.themeFolder()}/win-${player.id}.svg` : null;
     },
   );
 
   /** Returns the player icon path for a given player in the active theme. */
   public playerIconUrl(playerId: PlayerId): string {
-    return `/assets/images/${this.themeFolder()}/player-${playerId}.svg`;
+    return `assets/images/${this.themeFolder()}/player-${playerId}.svg`;
   }
 
   /** Returns the win icon path for a given player in the active theme. */
   public winIconUrl(playerId: PlayerId): string {
-    return `/assets/images/${this.themeFolder()}/win-${playerId}.svg`;
+    return `assets/images/${this.themeFolder()}/win-${playerId}.svg`;
+  }
+
+  /** Returns the confetti image URL for the winner screen. */
+  public winnerConfettiUrl(): string {
+    return 'assets/images/confetti.svg';
+  }
+
+  /** Returns the theme-specific winner graphic (trophy or player figure). */
+  public winnerIconUrl(winner: PlayerId): string {
+    return this.winIconUrl(winner);
   }
 }

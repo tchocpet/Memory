@@ -16,11 +16,11 @@
 @keyframes controller-drift-in {
   0% {
     opacity: 0;
-    transform: translate(-100px, 80px) rotate(90deg) scale(0.4);
+    transform: translate(-100px, 80px) rotate(-65deg) scale(0.4);
   }
   100% {
     opacity: 1;
-    transform: translate(0, 0) rotate(-30deg) scale(1);
+    transform: translate(0, 0) rotate(-4deg) scale(1);
   }
 }
 
@@ -73,11 +73,11 @@
 
 .controller-image {
   position: absolute;
-  bottom: clamp(1rem, 3vh, 2.25rem);
-  left: clamp(-2.75rem, -2vw, -1.5rem);
-  width: clamp(13.5rem, 23vw, 21.5rem);
+  bottom: clamp(0.25rem, 1.2vh, 0.9rem);
+  left: clamp(-3.75rem, -2.8vw, -2rem);
+  width: clamp(15rem, 25vw, 23rem);
   height: auto;
-  transform: rotate(-30deg);
+  transform: rotate(-4deg);
   transform-origin: center center;
   animation: controller-drift-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
   pointer-events: none;
@@ -161,8 +161,8 @@
 
 @media (max-width: 640px) {
   .controller-image {
-    bottom: 0.75rem;
-    left: -2.25rem;
-    width: 11.5rem;
+    bottom: 0.4rem;
+    left: -2.75rem;
+    width: 12.5rem;
   }
 }

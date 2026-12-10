@@ -114,6 +114,42 @@
     </section>
   }
 
+  @if (endScreenStep() === 'game-over') {
+    <section
+      class="figma-endscreen figma-endscreen--gameover"
+      [class]="gameSettings.themeFolder()"
+      (click)="advanceToWinnerScreen()"
+      aria-live="polite"
+    >
+      <div class="figma-endscreen__inner">
+        <h2 class="figma-endscreen__gameover-title">Game over</h2>
+        <p class="figma-endscreen__score-heading">Final score</p>
+
+        <div class="figma-endscreen__score-board">
+          <div class="figma-endscreen__score-item figma-endscreen__score-item--blue">
+            <img
+              class="figma-endscreen__score-icon"
+              [src]="gameSettings.playerIconUrl('blue')"
+              alt="Blue player"
+            />
+            <span class="figma-endscreen__score-name">Blue</span>
+            <span class="figma-endscreen__score-num">{{ blueScore() }}</span>
+          </div>
+
+          <div class="figma-endscreen__score-item figma-endscreen__score-item--orange">
+            <img
+              class="figma-endscreen__score-icon"
+              [src]="gameSettings.playerIconUrl('orange')"
+              alt="Orange player"
+            />
+            <span class="figma-endscreen__score-name">Orange</span>
+            <span class="figma-endscreen__score-num">{{ orangeScore() }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+
   @if (endScreenStep() === 'winner') {
     <section
       class="figma-endscreen figma-endscreen--winner"
@@ -121,283 +157,12 @@
       aria-live="polite"
     >
       @if (blueScore() !== orangeScore()) {
-        <svg
+        <img
           class="figma-endscreen__confetti"
-          viewBox="0 0 1440 900"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
+          [src]="gameSettings.winnerConfettiUrl()"
+          alt=""
           aria-hidden="true"
-        >
-          <!-- Curved ribbons / streamers -->
-          <path
-            d="M120 70C155 110 105 155 145 195"
-            stroke="#d43753"
-            stroke-width="8"
-            stroke-linecap="round"
-          />
-          <path
-            d="M295 45C265 95 320 135 280 185"
-            stroke="#58aff9"
-            stroke-width="8"
-            stroke-linecap="round"
-          />
-          <path
-            d="M475 80C510 120 465 160 495 205"
-            stroke="#f3c64f"
-            stroke-width="8"
-            stroke-linecap="round"
-          />
-          <path
-            d="M680 35C650 85 705 120 675 170"
-            stroke="#5ad2b8"
-            stroke-width="8"
-            stroke-linecap="round"
-          />
-          <path
-            d="M895 55C930 100 880 140 915 185"
-            stroke="#e7934c"
-            stroke-width="8"
-            stroke-linecap="round"
-          />
-          <path
-            d="M1110 40C1080 90 1135 130 1095 175"
-            stroke="#d43753"
-            stroke-width="8"
-            stroke-linecap="round"
-          />
-          <path
-            d="M1310 75C1345 115 1295 160 1330 200"
-            stroke="#58aff9"
-            stroke-width="8"
-            stroke-linecap="round"
-          />
-          <path
-            d="M165 340C200 380 155 425 190 465"
-            stroke="#f3c64f"
-            stroke-width="7"
-            stroke-linecap="round"
-          />
-          <path
-            d="M1275 330C1240 375 1290 420 1255 465"
-            stroke="#5ad2b8"
-            stroke-width="7"
-            stroke-linecap="round"
-          />
-          <path
-            d="M210 620C245 665 195 705 230 750"
-            stroke="#58aff9"
-            stroke-width="7"
-            stroke-linecap="round"
-          />
-          <path
-            d="M1230 610C1195 655 1245 700 1210 745"
-            stroke="#e7934c"
-            stroke-width="7"
-            stroke-linecap="round"
-          />
-
-          <!-- Confetti rectangles -->
-          <rect
-            x="85"
-            y="160"
-            width="22"
-            height="12"
-            rx="3"
-            transform="rotate(-24 85 160)"
-            fill="#f3c64f"
-          />
-          <rect
-            x="210"
-            y="110"
-            width="22"
-            height="12"
-            rx="3"
-            transform="rotate(28 210 110)"
-            fill="#5ad2b8"
-          />
-          <rect
-            x="370"
-            y="140"
-            width="24"
-            height="12"
-            rx="3"
-            transform="rotate(-18 370 140)"
-            fill="#d43753"
-          />
-          <rect
-            x="565"
-            y="115"
-            width="22"
-            height="12"
-            rx="3"
-            transform="rotate(34 565 115)"
-            fill="#58aff9"
-          />
-          <rect
-            x="775"
-            y="125"
-            width="24"
-            height="12"
-            rx="3"
-            transform="rotate(-28 775 125)"
-            fill="#f3c64f"
-          />
-          <rect
-            x="995"
-            y="110"
-            width="22"
-            height="12"
-            rx="3"
-            transform="rotate(22 995 110)"
-            fill="#5ad2b8"
-          />
-          <rect
-            x="1205"
-            y="145"
-            width="24"
-            height="12"
-            rx="3"
-            transform="rotate(-20 1205 145)"
-            fill="#e7934c"
-          />
-          <rect
-            x="1365"
-            y="175"
-            width="20"
-            height="11"
-            rx="3"
-            transform="rotate(30 1365 175)"
-            fill="#f3c64f"
-          />
-
-          <rect
-            x="115"
-            y="265"
-            width="20"
-            height="11"
-            rx="3"
-            transform="rotate(22 115 265)"
-            fill="#58aff9"
-          />
-          <rect
-            x="315"
-            y="250"
-            width="22"
-            height="12"
-            rx="3"
-            transform="rotate(-32 315 250)"
-            fill="#e7934c"
-          />
-          <rect
-            x="1125"
-            y="255"
-            width="22"
-            height="12"
-            rx="3"
-            transform="rotate(26 1125 255)"
-            fill="#d43753"
-          />
-          <rect
-            x="1340"
-            y="280"
-            width="20"
-            height="11"
-            rx="3"
-            transform="rotate(-25 1340 280)"
-            fill="#5ad2b8"
-          />
-
-          <rect
-            x="95"
-            y="485"
-            width="22"
-            height="12"
-            rx="3"
-            transform="rotate(-18 95 485)"
-            fill="#d43753"
-          />
-          <rect
-            x="275"
-            y="510"
-            width="20"
-            height="11"
-            rx="3"
-            transform="rotate(32 275 510)"
-            fill="#5ad2b8"
-          />
-          <rect
-            x="1165"
-            y="495"
-            width="22"
-            height="12"
-            rx="3"
-            transform="rotate(-28 1165 495)"
-            fill="#58aff9"
-          />
-          <rect
-            x="1335"
-            y="520"
-            width="20"
-            height="11"
-            rx="3"
-            transform="rotate(20 1335 520)"
-            fill="#f3c64f"
-          />
-
-          <rect
-            x="130"
-            y="760"
-            width="22"
-            height="12"
-            rx="3"
-            transform="rotate(24 130 760)"
-            fill="#f3c64f"
-          />
-          <rect
-            x="345"
-            y="790"
-            width="24"
-            height="12"
-            rx="3"
-            transform="rotate(-22 345 790)"
-            fill="#e7934c"
-          />
-          <rect
-            x="1085"
-            y="785"
-            width="24"
-            height="12"
-            rx="3"
-            transform="rotate(18 1085 785)"
-            fill="#5ad2b8"
-          />
-          <rect
-            x="1310"
-            y="765"
-            width="22"
-            height="12"
-            rx="3"
-            transform="rotate(-26 1310 765)"
-            fill="#d43753"
-          />
-
-          <!-- Confetti dots & diamonds -->
-          <circle cx="195" cy="215" r="7" fill="#e7934c" />
-          <circle cx="430" cy="70" r="8" fill="#58aff9" />
-          <circle cx="620" cy="185" r="7" fill="#d43753" />
-          <circle cx="835" cy="75" r="8" fill="#5ad2b8" />
-          <circle cx="1050" cy="195" r="7" fill="#f3c64f" />
-          <circle cx="1260" cy="95" r="8" fill="#e7934c" />
-          <circle cx="245" cy="415" r="7" fill="#5ad2b8" />
-          <circle cx="1195" cy="405" r="7" fill="#f3c64f" />
-          <circle cx="310" cy="690" r="8" fill="#d43753" />
-          <circle cx="1140" cy="680" r="8" fill="#58aff9" />
-
-          <polygon points="515,215 527,227 515,239 503,227" fill="#f3c64f" />
-          <polygon points="935,215 947,227 935,239 923,227" fill="#58aff9" />
-          <polygon points="155,585 167,597 155,609 143,597" fill="#5ad2b8" />
-          <polygon points="1285,575 1297,587 1285,599 1273,587" fill="#d43753" />
-        </svg>
+        />
       }
 
       <div class="figma-endscreen__inner">
@@ -431,14 +196,14 @@
           </h2>
           <img
             class="figma-endscreen__icon"
-            [src]="gameSettings.playerIconUrl(orangeScore() > blueScore() ? 'orange' : 'blue')"
+            [src]="gameSettings.winnerIconUrl(orangeScore() > blueScore() ? 'orange' : 'blue')"
             alt=""
             aria-hidden="true"
           />
         }
 
         <button type="button" class="figma-endscreen__back-btn" (click)="confirmExitGame()">
-          back to start
+          Back to start
         </button>
       </div>
     </section>

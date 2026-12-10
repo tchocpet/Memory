@@ -5,23 +5,38 @@
 }
 
 :host:has(.code-vibes-theme) {
-  background-color: #000000;
+  background-color: #303131;
+}
+
+:host:has(.gaming-theme) {
+  background-color: #1b3844;
+}
+
+:host:has(.da-projects-theme) {
+  background-color: #ffffff;
+}
+
+:host:has(.foods-theme) {
+  background-color: #ffffff;
 }
 
 .game-container {
   position: relative;
   width: 100%;
+  max-width: 1120px;
   min-height: 100vh;
+  margin: 0 auto;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 36px;
-  padding: 20px 36px 48px;
+  justify-content: flex-start;
+  gap: clamp(24px, 3.5vh, 36px);
+  padding: clamp(28px, 4vh, 44px) 36px 40px;
   font-family: 'Almarai', sans-serif;
 
   &.code-vibes-theme {
-    background-color: #000000;
+    background-color: #303131;
     --exit-accent: rgba(102, 178, 161, 1);
     --exit-btn-bg: rgba(63, 74, 72, 1);
     --exit-btn-hover-bg: rgba(76, 96, 92, 1);
@@ -71,7 +86,7 @@
 }
 
 .navbar {
-  width: min(72rem, 100%);
+  width: min(62rem, 100%);
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -465,7 +480,7 @@
   justify-content: center;
   padding: 32px 20px;
   overflow: hidden;
-  background-color: #2b2d2c;
+  background-color: #303131;
   color: #ffffff;
   font-family: 'Almarai', sans-serif;
   text-align: center;
@@ -476,24 +491,26 @@
   }
 
   &.code-vibes-theme {
-    background-color: #2b2d2c;
+    background-color: #303131;
     color: #ffffff;
     font-family: 'Red Rose', 'Almarai', sans-serif;
 
     .figma-endscreen__gameover-title {
-      color: #66b2a1;
+      color: #5ad2b8;
+      text-shadow: 0 0 22px rgba(90, 210, 184, 0.65);
     }
 
     .figma-endscreen__score-board {
-      background-color: rgba(89, 126, 118, 0.9);
+      background-color: rgba(89, 126, 118, 0.55);
     }
 
     .figma-endscreen__back-btn {
-      background-color: #465a55;
+      background-color: rgba(63, 74, 72, 1);
       color: #ffffff;
+      border: 1px solid #66b2a1;
 
       &:hover {
-        background-color: #566e68;
+        background-color: rgba(76, 96, 92, 1);
       }
     }
   }
@@ -578,12 +595,26 @@
 
 .figma-endscreen__confetti {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: clamp(12px, 3vh, 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(920px, 94vw);
+  max-height: 28vh;
+  object-fit: contain;
   z-index: 1;
   pointer-events: none;
   animation: confetti-drop 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes confetti-drop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -36px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 .figma-endscreen__inner {
@@ -867,6 +898,7 @@
 
 @media (max-width: 640px) {
   .game-container {
+    justify-content: flex-start;
     padding: 20px 16px 36px;
     gap: 28px;
   }

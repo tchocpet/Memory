@@ -10,18 +10,19 @@
 
 .settings-container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1200px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 56px 96px;
+  padding: 40px 64px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 36px;
 }
 
 .settings-header {
-  margin-bottom: 36px;
+  margin-bottom: 0;
 
   h1 {
     margin: 0 0 14px;
@@ -55,13 +56,13 @@
   display: grid;
   grid-template-columns: minmax(290px, 340px) minmax(340px, 1fr);
   align-items: center;
-  gap: 64px;
+  gap: 56px;
 }
 
 .settings-controls {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 32px;
 }
 
 .settings-section h2 {
@@ -195,7 +196,7 @@
   img {
     display: block;
     width: 100%;
-    max-width: 580px;
+    max-width: 560px;
     height: auto;
     border-radius: 16px;
     object-fit: contain;
@@ -206,22 +207,33 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  margin-top: 36px;
+  margin-top: 8px;
 }
 
 .settings-summary {
-  display: flex;
+  display: grid;
+  grid-template-columns: 8rem auto 9rem auto 9.5rem;
   align-items: center;
-  gap: 18px;
-  padding: 14px 28px;
+  justify-items: center;
+  gap: 14px;
+  padding: 15px 24px;
+  box-sizing: border-box;
   background-color: #f4f4f4;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 600;
+}
+
+.summary-slot {
+  display: block;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .summary-marker {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   transform: rotate(-55deg);
 }
 

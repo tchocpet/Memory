@@ -105,12 +105,14 @@
 
   <footer class="settings-footer">
     <div class="settings-summary">
-      <span>{{ hasSelectedTheme ? gameSettings.selectedTheme().navLabel : 'Game theme' }}</span>
+      <span class="summary-slot summary-slot--theme">
+        {{ hasSelectedTheme ? gameSettings.selectedTheme().navLabel : 'Game theme' }}
+      </span>
       <span class="summary-marker" aria-hidden="true">
         <span class="summary-line"></span>
         <span class="summary-diamond"></span>
       </span>
-      <span>
+      <span class="summary-slot summary-slot--player">
         @if (gameSettings.selectedPlayer(); as selectedPlayer) {
           {{ selectedPlayer.label }} Player
         } @else {
@@ -121,7 +123,7 @@
         <span class="summary-line"></span>
         <span class="summary-diamond"></span>
       </span>
-      <span>
+      <span class="summary-slot summary-slot--size">
         @if (gameSettings.selectedBoardSize(); as selectedSize) {
           {{ selectedSize.navLabel }}
         } @else {
