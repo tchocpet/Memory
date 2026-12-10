@@ -470,44 +470,32 @@
   transform: rotateY(180deg);
 }
 
-/* Einheitlicher Figma-Endscreen für alle Themes */
+/* Game-Over & Winner Endscreen */
 .figma-endscreen {
   position: fixed;
   inset: 0;
-  z-index: 25;
+  z-index: 50;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 32px 20px;
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
   overflow: hidden;
-  background-color: #303131;
-  color: #ffffff;
-  font-family: 'Almarai', sans-serif;
-  text-align: center;
-  animation: endscreen-backdrop-fade 320ms ease forwards;
-
-  &--gameover {
-    cursor: pointer;
-  }
+  animation: endscreen-backdrop-fade 280ms ease-out forwards;
 
   &.code-vibes-theme {
     background-color: #303131;
     color: #ffffff;
     font-family: 'Red Rose', 'Almarai', sans-serif;
 
-    .figma-endscreen__gameover-title {
-      color: #5ad2b8;
-      text-shadow: 0 0 22px rgba(90, 210, 184, 0.65);
-    }
-
-    .figma-endscreen__score-board {
-      background-color: rgba(89, 126, 118, 0.55);
-    }
-
     .figma-endscreen__back-btn {
       background-color: rgba(63, 74, 72, 1);
       color: #ffffff;
-      border: 1px solid #66b2a1;
+      border: 1px solid rgba(102, 178, 161, 1);
+      border-radius: 0;
 
       &:hover {
         background-color: rgba(76, 96, 92, 1);
@@ -520,74 +508,53 @@
     color: #ffffff;
     font-family: 'Orbitron', 'Almarai', sans-serif;
 
-    .figma-endscreen__gameover-title {
-      color: #d43753;
-    }
-
-    .figma-endscreen__score-board {
-      background-color: #ffffff;
-      border-radius: 12px;
-    }
-
     .figma-endscreen__back-btn {
-      background-color: #d43753;
+      background-color: rgba(212, 55, 83, 1);
       color: #ffffff;
+      border: 1px solid rgba(212, 55, 83, 1);
+      border-radius: 10px;
 
       &:hover {
-        background-color: #b62a44;
+        background-color: rgba(182, 42, 68, 1);
       }
     }
   }
 
   &.da-projects-theme {
-    background-color: #3a7391;
+    background-color: rgba(58, 115, 145, 1);
     color: #ffffff;
     font-family: 'Figtree', 'Almarai', sans-serif;
 
-    .figma-endscreen__gameover-title {
-      color: #ffffff;
-    }
-
-    .figma-endscreen__score-board {
-      background-color: #ffffff;
-      border-radius: 12px;
-    }
-
     .figma-endscreen__back-btn {
       background-color: #ffffff;
-      color: #3a7391;
+      color: rgba(58, 115, 145, 1);
+      border: 1px solid #ffffff;
+      border-radius: 8px;
 
       &:hover {
-        background-color: #e6f0f5;
+        background-color: rgba(198, 228, 240, 1);
       }
     }
   }
 
   &.foods-theme {
-    background-color: #fef9f3;
-    color: #2b2d2c;
+    background-color: rgba(238, 229, 218, 1);
+    color: rgba(48, 49, 49, 1);
     font-family: 'Delius Unicase', 'Almarai', sans-serif;
-
-    .figma-endscreen__gameover-title {
-      color: #e48943;
-    }
 
     .figma-endscreen__lead,
     .figma-endscreen__score-heading {
-      color: #2b2d2c;
-    }
-
-    .figma-endscreen__score-board {
-      background-color: #eee5da;
-      border-radius: 12px;
+      font-family: 'Klee One', 'Almarai', sans-serif;
     }
 
     .figma-endscreen__back-btn {
-      background-color: #e48943;
+      background-color: rgba(228, 137, 67, 1);
       color: #ffffff;
+      border: 1px solid rgba(228, 137, 67, 1);
+      border-radius: 8px;
 
       &:hover {
-        background-color: #cb7431;
+        background-color: rgba(203, 116, 49, 1);
       }
     }
   }
@@ -598,23 +565,12 @@
   top: clamp(12px, 3vh, 32px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(920px, 94vw);
-  max-height: 28vh;
+  width: min(860px, 90vw);
+  max-height: 26vh;
   object-fit: contain;
-  z-index: 1;
   pointer-events: none;
-  animation: confetti-drop 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes confetti-drop {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -36px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
+  z-index: 1;
+  animation: confetti-drop 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .figma-endscreen__inner {
@@ -623,7 +579,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 14px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
   animation: endscreen-slide-down 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
@@ -722,6 +683,10 @@
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 @keyframes endscreen-backdrop-fade {
@@ -747,11 +712,11 @@
 @keyframes confetti-drop {
   from {
     opacity: 0;
-    transform: translateY(-36px);
+    transform: translate(-50%, -36px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(-50%, 0);
   }
 }
 
@@ -832,54 +797,6 @@
 
   &:hover {
     background-color: var(--confirm-soft-hover, rgba(111, 211, 189, 0.12));
-  }
-}
-
-.game-container.code-vibes-theme {
-  .confirm-dialog__btn--back {
-    background-color: #66b2a1;
-    border-color: #66b2a1;
-  }
-
-  .confirm-dialog__btn--exit {
-    color: #66b2a1;
-    border-color: #66b2a1;
-  }
-}
-
-.game-container.gaming-theme {
-  .confirm-dialog__btn--back {
-    background-color: #d43753;
-    border-color: #d43753;
-  }
-
-  .confirm-dialog__btn--exit {
-    color: #d43753;
-    border-color: #d43753;
-  }
-}
-
-.game-container.da-projects-theme {
-  .confirm-dialog__btn--back {
-    background-color: #3a7391;
-    border-color: #3a7391;
-  }
-
-  .confirm-dialog__btn--exit {
-    color: #3a7391;
-    border-color: #3a7391;
-  }
-}
-
-.game-container.foods-theme {
-  .confirm-dialog__btn--back {
-    background-color: #e48943;
-    border-color: #e48943;
-  }
-
-  .confirm-dialog__btn--exit {
-    color: #e48943;
-    border-color: #e48943;
   }
 }
 

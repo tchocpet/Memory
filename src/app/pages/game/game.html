@@ -114,42 +114,6 @@
     </section>
   }
 
-  @if (endScreenStep() === 'game-over') {
-    <section
-      class="figma-endscreen figma-endscreen--gameover"
-      [class]="gameSettings.themeFolder()"
-      (click)="advanceToWinnerScreen()"
-      aria-live="polite"
-    >
-      <div class="figma-endscreen__inner">
-        <h2 class="figma-endscreen__gameover-title">Game over</h2>
-        <p class="figma-endscreen__score-heading">Final score</p>
-
-        <div class="figma-endscreen__score-board">
-          <div class="figma-endscreen__score-item figma-endscreen__score-item--blue">
-            <img
-              class="figma-endscreen__score-icon"
-              [src]="gameSettings.playerIconUrl('blue')"
-              alt="Blue player"
-            />
-            <span class="figma-endscreen__score-name">Blue</span>
-            <span class="figma-endscreen__score-num">{{ blueScore() }}</span>
-          </div>
-
-          <div class="figma-endscreen__score-item figma-endscreen__score-item--orange">
-            <img
-              class="figma-endscreen__score-icon"
-              [src]="gameSettings.playerIconUrl('orange')"
-              alt="Orange player"
-            />
-            <span class="figma-endscreen__score-name">Orange</span>
-            <span class="figma-endscreen__score-num">{{ orangeScore() }}</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  }
-
   @if (endScreenStep() === 'winner') {
     <section
       class="figma-endscreen figma-endscreen--winner"
